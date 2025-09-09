@@ -301,3 +301,151 @@ print("R² Score:", r2)
 ---
 
 Do you also want me to add **Lasso & Ridge (regularization) code in scikit-learn** so your notes are 100% exam + project ready?
+
+
+Absolutely ✅ — let’s add the **concept of regularization itself and why we need it** into your notes. I’ll integrate it **before Ridge/Lasso/ElasticNet** so the flow is natural.
+
+---
+
+# 📌 Regularization in Linear Regression
+
+---
+
+## 🔹 What is Regularization?
+
+Regularization is a **technique to prevent overfitting** in machine learning models.
+
+In simple linear regression or multiple linear regression, the model can sometimes become **too complex** — fitting the training data extremely well but failing to generalize on unseen (test) data.
+
+👉 Regularization works by **adding a penalty term** to the cost function, discouraging large coefficient values. This keeps the model **simpler, more stable, and better at generalizing**.
+
+---
+
+## 🔹 Why Do We Need Regularization?
+
+1. **Overfitting Prevention**
+
+   * When the model has too many features or noise in the dataset, it may fit training data too well.
+   * Regularization penalizes large weights, reducing model variance.
+
+2. **Multicollinearity Handling**
+
+   * If independent variables are highly correlated, coefficients can become unstable.
+   * Regularization helps shrink coefficients and stabilizes them.
+
+3. **Feature Selection** (via Lasso)
+
+   * Automatically reduces irrelevant features by shrinking their coefficients to **zero**.
+
+4. **Improved Generalization**
+
+   * Ensures model performs well not just on training data, but also on new unseen data.
+
+---
+
+## 🔹 Regularization Types
+
+We modify the **linear regression cost function (MSE)**:
+
+$$
+J(\beta) = \frac{1}{n} \sum_{i=1}^n (y_i - \hat{y}_i)^2
+$$
+
+By **adding penalty terms**:
+
+---
+
+### 1. Ridge Regression (L2 Regularization)
+
+$$
+J(\beta) = \frac{1}{n} \sum (y_i - \hat{y}_i)^2 + \lambda \sum_{j=1}^p \beta_j^2
+$$
+
+* Penalizes **squared magnitude of coefficients**.
+* Shrinks coefficients but **does not make them zero**.
+* Good for **multicollinearity**.
+
+---
+
+### 2. Lasso Regression (L1 Regularization)
+
+$$
+J(\beta) = \frac{1}{n} \sum (y_i - \hat{y}_i)^2 + \lambda \sum_{j=1}^p |\beta_j|
+$$
+
+* Penalizes **absolute value of coefficients**.
+* Can shrink some coefficients to **exactly zero**.
+* Works as a form of **automatic feature selection**.
+
+---
+
+### 3. Elastic Net (Combination of L1 + L2)
+
+$$
+J(\beta) = \frac{1}{n} \sum (y_i - \hat{y}_i)^2 +
+\lambda \left( \alpha \sum |\beta_j| + (1 - \alpha) \sum \beta_j^2 \right)
+$$
+
+* Combination of **Ridge (L2)** and **Lasso (L1)**.
+* Useful when:
+
+  * Many correlated variables (**Ridge helps**)
+  * Many irrelevant variables (**Lasso helps**)
+
+---
+
+## 🔹 Python Implementation (Scikit-learn)
+
+### Ridge
+
+```python
+from sklearn.linear_model import Ridge
+
+ridge_model = Ridge(alpha=1.0)
+ridge_model.fit(X, y)
+print("Ridge Coefficients:", ridge_model.coef_)
+```
+
+### Lasso
+
+```python
+from sklearn.linear_model import Lasso
+
+lasso_model = Lasso(alpha=0.1)
+lasso_model.fit(X, y)
+print("Lasso Coefficients:", lasso_model.coef_)
+```
+
+### Elastic Net
+
+```python
+from sklearn.linear_model import ElasticNet
+
+elastic_model = ElasticNet(alpha=0.1, l1_ratio=0.5)
+elastic_model.fit(X, y)
+print("ElasticNet Coefficients:", elastic_model.coef_)
+```
+
+---
+
+## 📊 Summary Table
+
+| Method         | Penalty Term           | Effect on Coefficients        | Best For          |                  |                   |
+| -------------- | ---------------------- | ----------------------------- | ----------------- | ---------------- | ----------------- |
+| **Ridge**      | $\lambda \sum \beta^2$ | Shrinks but not zero          | Multicollinearity |                  |                   |
+| **Lasso**      | ( \lambda \sum         | \beta                         | )                 | Some become zero | Feature selection |
+| **ElasticNet** | Mix of L1 + L2         | Balance between Ridge & Lasso | High-dim data     |                  |                   |
+
+---
+
+✅ Now your notes include:
+
+* **Definition of regularization**
+* **Need for regularization**
+* **Equations for Ridge, Lasso, Elastic Net**
+* **Code implementations**
+* **Summary table**
+
+---
+
+👉 Do you also want me to **add a real-world example dataset (like Boston Housing / Diabetes dataset)** with Ridge, Lasso, and Elastic Net, so you can show practical usage in assignments/projects?
